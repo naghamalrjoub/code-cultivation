@@ -3,9 +3,9 @@ def main():
 	height = 25
 	plant = "Rose"
 	age = 30
-	print("Plant:", plant)
-	print("Height: ", height, "cm", sep='')
-	print("Age:", age, "days")
+	print(f"Plant:  {plant}")
+	print(f"Height: {height}cm")
+	print(f"Age: {age} days\n")
 	print("=== End of Program ==")
 
 if __name__ == "__main__":

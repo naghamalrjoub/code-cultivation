@@ -10,14 +10,14 @@ class Plant:
             print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected")
         else:
-            self._height += height
+            self._height = height
 
     def set_age(self, age: int) -> None:
         if (age < 0):
             print(f"{self.name}: Error, age can't be negative")
             print("Age update rejected")
         else:
-            self._age += age
+            self._age = age
 
     def get_height(self) -> float:
         return self._height
@@ -29,13 +29,12 @@ class Plant:
         self.growth = growth
 
     def grow(self, days: int) -> None:
-        sum = self._height + days * self.growth
+        sum = self._height + (days * self.growth)
         self.set_height(sum)
-        sum = self._age + days
-        self.age = self.set_age(sum)
 
     def inc_age(self, days: int) -> None:
-        self.grow(days)
+        sum = self._age + days
+        self.age = self.set_age(sum)
 
     def show(self) -> None:
         print(f"{self.name}: ", end='')
@@ -85,14 +84,12 @@ class Vegetable(Plant):
         self.nutritional_value = 0
         self.show()
 
-    def grow(self, days: int) -> None:
+    def age_and_grow(self, days: int) -> None:
         print(f"[make {self.name} grow and age for {days} days]")
+        super().inc_age(days)
         super().grow(days)
         self.nutritional_value += days
         self.show()
-
-    def inc_age(self, days: int) -> None:
-        self.grow(days)
 
     def show(self) -> None:
         super().show()
@@ -110,7 +107,7 @@ def main() -> None:
     oak.produce_shade()
     print("\n=== Vegetable")
     tomato = Vegetable("Tomato", 5, 10, "April")
-    tomato.grow(20)
+    tomato.age_and_grow(20)
 
 
 if __name__ == "__main__":

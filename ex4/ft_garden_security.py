@@ -13,7 +13,7 @@ class Plant:
             print("Height update rejected")
         else:
             print("Current state:", end=" ")
-            self._height += height
+            self._height = height
             print(f"Height updated: {self._height:.1f}cm")
 
     def set_age(self, age: int) -> None:
@@ -22,7 +22,7 @@ class Plant:
             print("Age update rejected")
         else:
             print("Current state:", end=" ")
-            self._age += age
+            self._age = age
             print("Age updated: ", self._age, "cm", sep='')
             self.show()
 

@@ -1,26 +1,26 @@
 class Plant:
-    def set_name(self, name: str):
+    def set_name(self, name: str) -> None:
         self.name = name.capitalize()
 
-    def set_height(self, height: int):
+    def set_height(self, height: int) -> None:
         self.height = height
 
-    def set_age(self, age: int):
+    def set_age(self, age: int) -> None:
         self.age = age
 
-    def set_growth(self, growth: float):
+    def set_growth(self, growth: float) -> None:
         self.growth = growth
 
-    def grow(self, days: int):
+    def grow(self, days: int) -> None:
         self.height += (days * self.growth)
 
-    def inc_age(self, days: int):
+    def inc_age(self, days: int) -> None:
         self.age += days
 
-    def show(self):
-        print(self.name, ": ",  sep='', end='')
-        print(round(self.height, 1), "cm, ", sep='', end='')
-        print(self.age, " days old ",  sep='')
+    def show(self) -> None:
+        print(f"{self.name}: ", end='')
+        print(f"{self.height:.1f}cm, ", end='')
+        print(f"{self.age} days old",  sep='')
 
 
 def main():

@@ -1,34 +1,38 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
+    def __init__(self, name: str, height: float, age: int) -> None:
         self.name = name.capitalize()
-        self.height = float(height)
+        self.height = height
         self.age = age
         self.set_growth()
         print("Created: ", end='')
-        self.show()
 
-    def set_growth(self, growth: float = 0):
+    def set_growth(self, growth: float = 0) -> None:
         self.growth = growth
 
-    def grow(self, days: int):
+    def grow(self, days: int) -> None:
         self.height += (days * self.growth)
 
-    def inc_age(self, days: int):
+    def inc_age(self, days: int) -> None:
         self.age += days
 
-    def show(self):
-        print(self.name, ": ",  sep='', end='')
-        print(round(self.height, 2), "cm, ", sep='', end='')
-        print(self.age, " days old ",  sep='')
+    def show(self) -> None:
+        print(f"{self.name}: ", end='')
+        print(f"{self.height:0.1f}cm, ", end='')
+        print(f"{self.age} days old ")
 
 
-def main():
+def main() -> None:
     print("=== Plant Factory Output ===")
     rose = Plant("rose", 25, 30)
     oak = Plant("oak", 200, 365)
     cactus = Plant("cactus", 5, 90)
     sunflower = Plant("sunflower", 80, 45)
     fern = Plant("fern", 15, 120)
+    rose.show()
+    oak.show()
+    cactus.show()
+    sunflower.show()
+    fern.show()
 
 
 if __name__ == "__main__":

@@ -9,12 +9,12 @@ class Plant:
         self.age = age
 
     def show(self) -> None:
-        print(f"{self.name}: ",end='')
-        print(f"{self.height}cm ", end='')
+        print(f"{self.name}: ", end='')
+        print(f"{self.height}cm, ", end='')
         print(f"{self.age} days old ",  sep='')
 
 
-def main():
+def main() -> None:
     print("=== Garden Plant Registry ===")
     rose = Plant()
     sunflower = Plant()

@@ -1,27 +1,27 @@
 class Plant:
-    def __init__(self, name: str, height: float, age: int):
-        self.name = name.capitalize()
-        self._height = float(height)
-        self._age = age
+    def __init__(self, name: str, height: float, age: int) -> None:
+        self.name: str = name.capitalize()
+        self._height: float = height
+        self._age: int = age
         self.set_growth()
         print("Created: ", end='')
         self.show()
 
-    def set_height(self, height: float):
+    def set_height(self, height: float) -> None:
         if (height < 0):
-            print(self.name, ": Error, height can't be negative")
+            print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected")
         else:
-            print("Current state:", end = " ")
+            print("Current state:", end=" ")
             self._height += height
-            print("Height updated: ", self._height, "cm", sep='')
+            print(f"Height updated: {self._height:.1f}cm")
 
-    def set_age(self, age: int):
+    def set_age(self, age: int) -> None:
         if (age < 0):
-            print(self.name, ": Error, age can't be negative")
+            print(f"{self.name}: Error, age can't be negative")
             print("Age update rejected")
         else:
-            print("Current state:", end = " ")
+            print("Current state:", end=" ")
             self._age += age
             print("Age updated: ", self._age, "cm", sep='')
             self.show()
@@ -32,27 +32,28 @@ class Plant:
     def get_age(self) -> int:
         return self._age
 
-    def set_growth(self, growth: float = 0):
+    def set_growth(self, growth: float = 0) -> None:
         self.growth = growth
 
-    def grow(self, days: int):
+    def grow(self, days: int) -> None:
         sum = self._height + days * self.growth
-        self._height = self.set_height(sum)
+        self.set_height(sum)
 
-    def inc_age(self, days: int):
+    def inc_age(self, days: int) -> None:
         sum = self._age + days
         self.age = self.set_age(sum)
 
-    def show(self):
-        print(self.name, ": ",  sep='', end='')
-        print(round(self._height, 2), "cm, ", sep='', end='')
-        print(self._age, " days old ",  sep='')
+    def show(self) -> None:
+        print(f"{self.name}: ", end='')
+        print(f"{self._height:.1f}cm, ", end='')
+        print(f"{self._age} days old ")
 
 
-def main():
+def main() -> None:
+    print("=== Garden Security System ===")
     rose = Plant("rose", 15, 10)
     rose.set_age(-1)
-    rose.set_height(11)
+    rose.set_height(-1)
 
 
 if __name__ == "__main__":

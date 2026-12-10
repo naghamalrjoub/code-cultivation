@@ -24,14 +24,18 @@ class Plant:
 def main() -> None:
     print("=== Plant Factory Output ===")
     rose = Plant("rose", 25, 30)
-    oak = Plant("oak", 200, 365)
-    cactus = Plant("cactus", 5, 90)
-    sunflower = Plant("sunflower", 80, 45)
-    fern = Plant("fern", 15, 120)
     rose.show()
+
+    oak = Plant("oak", 200, 365)
     oak.show()
+
+    cactus = Plant("cactus", 5, 90)
     cactus.show()
+
+    sunflower = Plant("sunflower", 80, 45)
     sunflower.show()
+
+    fern = Plant("fern", 15, 120)
     fern.show()
 
 

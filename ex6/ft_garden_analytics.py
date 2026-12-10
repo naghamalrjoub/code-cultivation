@@ -105,7 +105,7 @@ class Tree(Plant):
 
     def produce_shade(self) -> None:
         print(f"Tree {self.name} now produces a shade of \
-{self._height}cm long and {self.trunk_diameter}cm wide.")
+{self._height:.1f}cm long and {self.trunk_diameter:.1f}cm wide.")
         self.trunk_count += 1
 
     def show_stats(self) -> None:

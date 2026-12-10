@@ -3,13 +3,13 @@ class Plant:
         self.name = name.capitalize()
 
     def set_height(self, height: int) -> None:
-        self.height = height
+        self.height: float = height
 
     def set_age(self, age: int) -> None:
         self.age = age
 
     def set_growth(self, growth: float) -> None:
-        self.growth = growth
+        self.growth: float = growth
 
     def grow(self, days: int) -> None:
         self.height += (days * self.growth)
@@ -23,9 +23,9 @@ class Plant:
         print(f"{self.age} days old",  sep='')
 
 
-def main():
+def main() -> None:
     print("=== Garden Plant Growth ===")
-    total_growth = 0
+    total_growth: float = 0
     rose = Plant()
 
     rose.set_name("Rose")

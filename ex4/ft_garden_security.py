@@ -12,7 +12,6 @@ class Plant:
             print(f"{self.name}: Error, height can't be negative")
             print("Height update rejected")
         else:
-            print("Current state:", end=" ")
             self._height = height
             print(f"Height updated: {self._height:.1f}cm")
 
@@ -21,7 +20,6 @@ class Plant:
             print(f"{self.name}: Error, age can't be negative")
             print("Age update rejected")
         else:
-            print("Current state:", end=" ")
             self._age = age
             print("Age updated: ", self._age, "cm", sep='')
             self.show()
@@ -41,7 +39,7 @@ class Plant:
 
     def inc_age(self, days: int) -> None:
         sum = self._age + days
-        self.age = self.set_age(sum)
+        self.set_age(sum)
 
     def show(self) -> None:
         print(f"{self.name}: ", end='')
@@ -52,8 +50,13 @@ class Plant:
 def main() -> None:
     print("=== Garden Security System ===")
     rose = Plant("rose", 15, 10)
+    rose.set_height(25)
+    rose.set_age(30)
+    print("")
     rose.set_age(-1)
     rose.set_height(-1)
+    print("\nCurrent state:", end=' ')
+    rose.show()
 
 
 if __name__ == "__main__":

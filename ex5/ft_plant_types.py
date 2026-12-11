@@ -82,6 +82,10 @@ class Vegetable(Plant):
         self.nutritional_value = 0
         self.show()
 
+    def grow(self, days: int) -> None:
+        super().grow(days)
+        self.nutritional_value += days
+
     def show(self) -> None:
         super().show()
         print("Harvest season:", self.harvest_season)

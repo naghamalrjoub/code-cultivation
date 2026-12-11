@@ -126,6 +126,10 @@ class Vegetable(Plant):
         print("Harvest season:", self.harvest_season)
         print("Nutritional value:", self.nutritional_value)
 
+    def grow(self, days: int) -> None:
+        super().grow(days)
+        self.nutritional_value += days
+
     def show_stats(self) -> None:
         super().show_stats()
 
@@ -168,6 +172,7 @@ def main() -> None:
     print("[make Tomato grow and age for 20 days]")
     tomato.inc_age(20)
     tomato.grow(20)
+    tomato.show()
     print("[statisics for Tomato]")
     tomato.show_stats()
 
